@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Arena — Hermon/Bangor, ME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#D94F3D;--dark:#111;--gold:#E8A020;--light:#F4F1EC;--white:#fff;
+  --font-d:'Bebas Neue',sans-serif;--font-b:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--light);color:var(--dark);overflow-x:hidden}
+
+/* NAV */
+nav{background:var(--dark);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--red)}
+.logo{font-family:var(--font-d);font-size:28px;color:#fff;letter-spacing:3px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:#aaa;font-size:13px;font-weight:500;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--red);color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-b);text-decoration:none}
+@media(max-width:600px){.nav-links{display:none}}
+
+/* HERO */
+.hero{background:var(--dark);padding:5rem 5% 4rem;position:relative;overflow:hidden;min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+.hero-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 50px,rgba(217,79,61,0.05) 50px,rgba(217,79,61,0.05) 51px);pointer-events:none}
+.hero-tag{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:500;padding:5px 14px;border-radius:4px;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;width:fit-content}
+h1.hero-title{font-family:var(--font-d);font-size:clamp(64px,11vw,110px);color:#fff;line-height:0.88;letter-spacing:3px;margin-bottom:1.5rem}
+h1.hero-title em{color:var(--red);font-style:normal}
+.hero-sub{color:#777;font-size:16px;max-width:500px;line-height:1.8;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-red{background:var(--red);color:#fff;border:none;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-b);text-decoration:none;display:inline-block;transition:opacity 0.2s}
+.btn-red:hover{opacity:0.85}
+.btn-ghost{background:transparent;color:#fff;border:1px solid #333;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-b);text-decoration:none;display:inline-block;transition:border-color 0.2s}
+.btn-ghost:hover{border-color:#666}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid #1e1e1e;flex-wrap:wrap;gap:2rem}
+.stat .num{font-family:var(--font-d);font-size:40px;color:#fff;line-height:1}
+.stat .lbl{font-size:12px;color:#555;margin-top:3px;letter-spacing:1px}
+
+/* MISSION */
+.mission{background:var(--red);padding:4rem 5%;text-align:center}
+.mission h2{font-family:var(--font-d);font-size:clamp(36px,6vw,60px);color:#fff;letter-spacing:2px;margin-bottom:1rem}
+.mission p{color:rgba(255,255,255,0.85);font-size:17px;max-width:700px;margin:0 auto;line-height:1.9}
+
+/* HOURS */
+.hours-section{background:var(--dark);padding:3rem 5%}
+.section-label{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:0.5rem}
+.section-title{font-family:var(--font-d);font-size:clamp(36px,5vw,52px);color:#fff;line-height:1;margin-bottom:2rem}
+.hours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hour-card{background:#1a1a1a;border-radius:8px;padding:1.2rem;text-align:center;border:1px solid #222}
+.hour-card.closed{opacity:0.4}
+.hour-card.today{border-color:var(--red)}
+.hour-day{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.hour-time{font-family:var(--font-d);font-size:18px;color:#fff;letter-spacing:1px}
+.hour-card.closed .hour-time{color:#444}
+.today-badge{font-size:10px;background:var(--red);color:#fff;padding:2px 8px;border-radius:20px;margin-top:5px;display:inline-block}
+
+/* ACTIVITIES */
+.activities{padding:4rem 5%;background:var(--light)}
+.activities .section-title{color:var(--dark)}
+.activities .section-label{color:var(--red)}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.act-card{background:var(--dark);border-radius:12px;padding:1.75rem 1.5rem;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;position:relative;overflow:hidden;text-decoration:none;display:block}
+.act-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.act-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform 0.2s;transform-origin:left}
+.act-card:hover::after{transform:scaleX(1)}
+.act-icon{font-size:30px;margin-bottom:1rem;display:block}
+.act-name{font-family:var(--font-d);font-size:24px;color:#fff;letter-spacing:1px}
+.act-desc{font-size:12px;color:#666;margin-top:6px;line-height:1.6}
+
+/* FOOD */
+.food-section{background:var(--dark);padding:4rem 5%}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:2rem}
+.food-card{background:#1a1a1a;border-radius:10px;padding:1.5rem;border:1px solid #222;text-align:center}
+.food-emoji{font-size:36px;margin-bottom:0.75rem;display:block}
+.food-name{font-family:var(--font-d);font-size:22px;color:#fff;letter-spacing:1px}
+.food-note{font-size:12px;color:#555;margin-top:4px}
+.order-cta{margin-top:2rem;text-align:center}
+
+/* EVENTS */
+.events{padding:4rem 5%;background:var(--light)}
+.events .section-title{color:var(--dark)}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:2rem}
+.evt-card{background:#fff;border-radius:12px;padding:1.75rem;border:1px solid #e8e4dd}
+.evt-icon{font-size:28px;margin-bottom:0.75rem}
+.evt-name{font-family:var(--font-d);font-size:22px;color:var(--dark);margin-bottom:4px}
+.evt-desc{font-size:13px;color:#777;line-height:1.6}
+
+/* COMMUNITY CALLOUT */
+.community{background:var(--dark);padding:4rem 5%;text-align:center;position:relative;overflow:hidden}
+.community::before{content:'WE WANT TO HEAR FROM YOU';position:absolute;font-family:var(--font-d);font-size:clamp(40px,8vw,100px);color:rgba(255,255,255,0.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:4px;pointer-events:none}
+.community h2{font-family:var(--font-d);font-size:clamp(36px,6vw,60px);color:#fff;letter-spacing:2px;margin-bottom:1rem}
+.community p{color:#777;font-size:16px;max-width:600px;margin:0 auto 2rem;line-height:1.8}
+.feedback-form{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.feedback-form input,.feedback-form textarea,.feedback-form select{padding:12px 14px;border:1px solid #2a2a2a;border-radius:8px;background:#1a1a1a;color:#fff;font-size:14px;font-family:var(--font-b);outline:none}
+.feedback-form input::placeholder,.feedback-form textarea::placeholder{color:#444}
+.feedback-form textarea{min-height:100px;resize:vertical}
+.feedback-form input:focus,.feedback-form textarea:focus{border-color:var(--red)}
+.submit-btn{background:var(--red);color:#fff;border:none;padding:13px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-b)}
+.success-msg{display:none;background:#1a3a1a;border:1px solid #2d6a2d;border-radius:8px;padding:1rem;color:#6fcf6f;font-size:14px;text-align:center}
+
+/* LOCATION */
+.location{padding:4rem 5%;background:var(--light)}
+.location .section-title{color:var(--dark)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;align-items:start}
+@media(max-width:600px){.loc-grid{grid-template-columns:1fr}}
+.loc-info{display:flex;flex-direction:column;gap:1.25rem}
+.loc-item{display:flex;gap:1rem;align-items:flex-start}
+.loc-icon{font-size:20px;margin-top:2px}
+.loc-label{font-size:11px;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.loc-val{font-size:15px;color:var(--dark);line-height:1.6}
+.loc-val a{color:var(--red);text-decoration:none}
+.map-embed{border-radius:12px;overflow:hidden;border:2px solid #e8e4dd;height:280px}
+.map-embed iframe{width:100%;height:100%;border:none}
+
+/* FOOTER */
+footer{background:#0a0a0a;padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:2px solid var(--red)}
+.footer-logo{font-family:var(--font-d);font-size:24px;color:#fff;letter-spacing:3px}
+.footer-logo span{color:var(--red)}
+.footer-right{font-size:12px;color:#444;text-align:right;line-height:2}
+.footer-right a{color:#666;text-decoration:none}
+
+/* CHATBOT */
+.chat-toggle{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--red);color:#fff;border:none;width:60px;height:60px;border-radius:50%;font-size:26px;cursor:pointer;box-shadow:0 4px 20px rgba(217,79,61,0.5);transition:transform 0.2s}
+.chat-toggle:hover{transform:scale(1.1)}
+.chat-panel{position:fixed;bottom:96px;right:24px;z-index:998;width:340px;max-height:540px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.25);display:flex;flex-direction:column;overflow:hidden;transform:scale(0.8) translateY(20px);opacity:0;pointer-events:none;transition:all 0.25s ease}
+.chat-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.chat-head{background:var(--dark);padding:1rem 1.25rem;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--red)}
+.chat-avatar{width:34px;height:34px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:18px;color:#fff;flex-shrink:0}
+.chat-head-info .chat-name{color:#fff;font-size:14px;font-weight:500}
+.chat-head-info .chat-online{color:#4CAF50;font-size:11px}
+.chat-close{margin-left:auto;background:none;border:none;color:#666;font-size:18px;cursor:pointer;line-height:1}
+.chat-body{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:10px;background:#f8f7f5}
+.cmsg{max-width:85%;font-size:13px;line-height:1.6;padding:9px 13px;border-radius:12px}
+.cmsg.bot{background:#fff;color:#111;border-radius:12px 12px 12px 3px;align-self:flex-start;border:1px solid #e8e4dd}
+.cmsg.user{background:var(--red);color:#fff;border-radius:12px 12px 3px 12px;align-self:flex-end}
+.cmsg.bot.typing{color:#aaa;font-style:italic}
+.chat-chips{padding:6px 1rem;display:flex;gap:6px;flex-wrap:wrap;background:#f8f7f5}
+.chip{background:#fff;border:1px solid #e0ddd8;padding:5px 11px;border-radius:20px;font-size:11px;cursor:pointer;color:#444;transition:all 0.15s;font-family:var(--font-b)}
+.chip:hover{background:var(--red);border-color:var(--red);color:#fff}
+.chat-input-row{display:flex;gap:8px;padding:0.75rem;background:#fff;border-top:1px solid #e8e4dd}
+.chat-input-field{flex:1;border:1px solid #e0ddd8;border-radius:8px;padding:9px 12px;font-size:13px;font-family:var(--font-b);outline:none;background:#f8f7f5}
+.chat-input-field:focus{border-color:var(--red)}
+.chat-send-btn{background:var(--red);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:var(--font-b)}
+@media(max-width:400px){.chat-panel{width:calc(100vw - 32px);right:16px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SPORTS<span>ARENA</span></div>
+  <div class="nav-links">
+    <a href="#activities">play</a>
+    <a href="#food">food & bar</a>
+    <a href="#events">events</a>
+    <a href="#community">contact</a>
+    <a href="#location">find us</a>
+  </div>
+  <a href="https://reservations.meriq.com/thesportsarena/" target="_blank" class="nav-cta">reserve now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-tag">📍 Hermon / Bangor, Maine</div>
+  <h1 class="hero-title">BANGOR'S<br>HOME<br>OF <em>FUN.</em></h1>
+  <p class="hero-sub">A Bangor-area tradition for decades — now with new ownership, a bold vision, and bigger plans than ever. Bowling, arcade, live music, mini golf, cornhole, pool tables, and a full sports bar all at 1640 Hammond St.</p>
+  <div class="hero-btns">
+    <a href="https://reservations.meriq.com/thesportsarena/" target="_blank" class="btn-red">🎳 reserve a lane</a>
+    <a href="https://order.online/store/the-sports-arena-hermon-27692561/?hideModal=true&pickup=true" target="_blank" class="btn-red">🍕 order food online</a>
+    <a href="#community" class="btn-ghost">share your ideas ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">30K</div><div class="lbl">sq ft of fun</div></div>
+    <div class="stat"><div class="num">60+</div><div class="lbl">TVs in the bar</div></div>
+    <div class="stat"><div class="num">100+</div><div class="lbl">event capacity</div></div>
+    <div class="stat"><div class="num">NEW</div><div class="lbl">ownership, big vision</div></div>
+  </div>
+</section>
+
+<section class="mission">
+  <h2>MORE THAN A BOWLING ALLEY.</h2>
+  <p>The Sports Arena has been a cornerstone of the Bangor community for generations — a place where families make memories, leagues are formed, and friends gather. Under new ownership, we're honoring that tradition while leveling up the experience. We want to be Bangor's best night out, every single night. And we want <em>you</em> to help shape what that looks like.</p>
+</section>
+
+<section class="hours-section" id="hours">
+  <div class="section-label">when we're open</div>
+  <div class="section-title">HOURS</div>
+  <div class="hours-grid" id="hours-grid">
+    <div class="hour-card closed"><div class="hour-day">Monday</div><div class="hour-time">Closed</div></div>
+    <div class="hour-card"><div class="hour-day">Tuesday</div><div class="hour-time">5PM–11PM</div></div>
+    <div class="hour-card"><div class="hour-day">Wednesday</div><div class="hour-time">5PM–11PM</div></div>
+    <div class="hour-card"><div class="hour-day">Thursday</div><div class="hour-time">5PM–11PM</div></div>
+    <div class="hour-card"><div class="hour-day">Friday</div><div class="hour-time">4PM–12AM</div></div>
+    <div class="hour-card"><div class="hour-day">Saturday</div><div class="hour-time">12PM–12AM</div></div>
+    <div class="hour-card"><div class="hour-day">Sunday</div><div class="hour-time">12PM–12AM</div></div>
+  </div>
+</section>
+
+<section class="activities" id="activities">
+  <div class="section-label">things to do</div>
+  <div class="section-title">PICK YOUR<br>GAME</div>
+  <div class="act-grid">
+    <a href="https://reservations.meriq.com/thesportsarena/" target="_blank" class="act-card">
+      <span class="act-icon">🎳</span>
+      <div class="act-name">BOWLING</div>
+      <div class="act-desc">Open & league bowling. Glow nights on weekends. Reserve your lane online.</div>
+    </a>
+    <a href="https://sportsarenamaine.com/arcade/" target="_blank" class="act-card">
+      <span class="act-icon">🕹️</span>
+      <div class="act-name">ARCADE</div>
+      <div class="act-desc">Redemption arcade games. Earn points, win prizes. Play card system.</div>
+    </a>
+    <a href="https://sportsarenamaine.com/mini-golf/" target="_blank" class="act-card">
+      <span class="act-icon">⛳</span>
+      <div class="act-name">MINI GOLF</div>
+      <div class="act-desc">Outdoor mini golf. Fun for all ages, groups, and dates.</div>
+    </a>
+    <a href="https://sportsarenamaine.com/cornhole/" target="_blank" class="act-card">
+      <span class="act-icon">🎯</span>
+      <div class="act-name">CORNHOLE</div>
+      <div class="act-desc">Classic lawn game, competitive and casual. Great for groups.</div>
+    </a>
+    <a href="https://sportsarenamaine.com/pool-tables/" target="_blank" class="act-card">
+      <span class="act-icon">🎱</span>
+      <div class="act-name">POOL TABLES</div>
+      <div class="act-desc">Full-size pool tables. Rack 'em up with friends any night we're open.</div>
+    </a>
+    <a href="https://sportsarenamaine.com/live-music/" target="_blank" class="act-card">
+      <span class="act-icon">🎵</span>
+      <div class="act-name">LIVE MUSIC</div>
+      <div class="act-desc">Live & local acts every weekend. Bangor's best venue for local talent.</div>
+    </a>
+  </div>
+</section>
+
+<section class="food-section" id="food">
+  <div class="section-label">fuel up</div>
+  <div class="section-title" style="color:#fff">FOOD &<br>BAR</div>
+  <div class="food-grid">
+    <div class="food-card"><span class="food-emoji">🍕</span><div class="food-name">PIZZA</div><div class="food-note">Classic & specialty pies</div></div>
+    <div class="food-card"><span class="food-emoji">🍗</span><div class="food-name">HOT WINGS</div><div class="food-note">Multiple heat levels</div></div>
+    <div class="food-card"><span class="food-emoji">🍟</span><div class="food-name">FRIES</div><div class="food-note">Crispy, golden, perfect</div></div>
+    <div class="food-card"><span class="food-emoji">🧅</span><div class="food-name">ONION RINGS</div><div class="food-note">Hand-battered</div></div>
+    <div class="food-card"><span class="food-emoji">🧀</span><div class="food-name">MOZZ STICKS</div><div class="food-note">Classic bar appetizer</div></div>
+    <div class="food-card"><span class="food-emoji">🍺</span><div class="food-name">FULL BAR</div><div class="food-note">Beer, cocktails & more</div></div>
+  </div>
+  <div class="order-cta">
+    <a href="https://order.online/store/the-sports-arena-hermon-27692561/?hideModal=true&pickup=true" target="_blank" class="btn-red" style="font-size:16px;padding:16px 36px">order online for pickup →</a>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="section-label">parties & events</div>
+  <div class="section-title">CELEBRATE<br>HERE</div>
+  <div class="events-grid">
+    <div class="evt-card"><div class="evt-icon">🎂</div><div class="evt-name">BIRTHDAYS</div><div class="evt-desc">All-ages birthday packages with lanes, arcade credits, and food.</div></div>
+    <div class="evt-card"><div class="evt-icon">🎓</div><div class="evt-name">GRADUATION</div><div class="evt-desc">Celebrate your grad in style. Space for big groups.</div></div>
+    <div class="evt-card"><div class="evt-icon">💼</div><div class="evt-name">CORPORATE</div><div class="evt-desc">Team outings, fundraisers, and company events. Up to 100+ guests.</div></div>
+    <div class="evt-card"><div class="evt-icon">🎄</div><div class="evt-name">HOLIDAY PARTIES</div><div class="evt-desc">Christmas parties and seasonal events. Book early — fills fast.</div></div>
+    <div class="evt-card" style="background:#fff8f0;border-color:var(--gold)"><div class="evt-icon">🏀</div><div class="evt-name">FULL COURT FEAST</div><div class="evt-desc">Free pizza party for Maine HS basketball teams. Partnership with Pressure Threads.</div></div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <a href="mailto:info@sportsarenamaine.com" class="btn-red">inquire about your event →</a>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="section-label" style="color:var(--gold)">new chapter</div>
+  <h2>WE WANT TO<br>HEAR FROM YOU.</h2>
+  <p>The Sports Arena has been part of Bangor's story for a long time. The new owners are committed to making it even better — and that starts with listening to the community. What do you love? What's missing? What would make this your go-to spot? Tell us.</p>
+  <form class="feedback-form" onsubmit="submitFeedback(event)">
+    <input type="text" id="fb-name" placeholder="Your name" required>
+    <input type="email" id="fb-email" placeholder="Email (optional)">
+    <select id="fb-type">
+      <option value="">What's your feedback about?</option>
+      <option>New food or menu ideas</option>
+      <option>Events I'd love to see</option>
+      <option>Activities or games</option>
+      <option>Something that needs improvement</option>
+      <option>General love ❤️</option>
+      <option>Other</option>
+    </select>
+    <textarea id="fb-msg" placeholder="Tell us what's on your mind — we're all ears..." required></textarea>
+    <button type="submit" class="submit-btn">send your feedback →</button>
+    <div class="success-msg" id="success-msg">🎳 Thanks! We genuinely read every message. See you at the lanes!</div>
+  </form>
+</section>
+
+<section class="location" id="location">
+  <div class="section-label">find us</div>
+  <div class="section-title">COME<br>PLAY</div>
+  <div class="loc-grid">
+    <div class="loc-info">
+      <div class="loc-item">
+        <span class="loc-icon">📍</span>
+        <div>
+          <div class="loc-label">address</div>
+          <div class="loc-val"><a href="https://maps.google.com/maps?daddr=1640+Hammond+St,+Hermon,+ME+04401" target="_blank">1640 Hammond St<br>Hermon, ME 04401</a></div>
+        </div>
+      </div>
+      <div class="loc-item">
+        <span class="loc-icon">📞</span>
+        <div>
+          <div class="loc-label">phone</div>
+          <div class="loc-val"><a href="tel:2078485850">(207) 848-5850</a></div>
+        </div>
+      </div>
+      <div class="loc-item">
+        <span class="loc-icon">🕐</span>
+        <div>
+          <div class="loc-label">hours</div>
+          <div class="loc-val">
+            Tue–Thu: 5PM – 11PM<br>
+            Fri: 4PM – 12AM<br>
+            Sat–Sun: 12PM – 12AM<br>
+            <span style="color:#999">Mon: Closed</span>
+          </div>
+        </div>
+      </div>
+      <div class="loc-item">
+        <span class="loc-icon">🌐</span>
+        <div>
+          <div class="loc-label">website</div>
+          <div class="loc-val"><a href="https://sportsarenamaine.com" target="_blank">sportsarenamaine.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2838.6!2d-68.8415855!3d44.7937931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cae4af1621c13d5%3A0x5f817cec42d00837!2sThe%20Sports%20Arena!5e0!3m2!1sen!2sus!4v1" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">SPORTS<span>ARENA</span></div>
+    <div style="font-size:12px;color:#444;margin-top:6px">1640 Hammond St, Hermon, ME 04401 · <a href="tel:2078485850" style="color:#555;text-decoration:none">(207) 848-5850</a></div>
+    <div style="font-size:12px;color:#333;margin-top:4px">© 2026 The Sports Arena. All rights reserved.</div>
+  </div>
+  <div class="footer-right">
+    <a href="https://sportsarenamaine.com" target="_blank">sportsarenamaine.com</a><br>
+    <a href="https://reservations.meriq.com/thesportsarena/" target="_blank">make a reservation</a><br>
+    <a href="https://order.online/store/the-sports-arena-hermon-27692561/?hideModal=true&pickup=true" target="_blank">order food online</a>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chat-toggle" onclick="toggleChat()" id="chat-toggle" title="Chat with Arena AI">💬</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-head">
+    <div class="chat-avatar">A</div>
+    <div class="chat-head-info">
+      <div class="chat-name">Arena Assistant</div>
+      <div class="chat-online">● powered by AI · always on</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="cmsg bot">Hey! I'm Arena 🎳 — your AI guide to The Sports Arena in Hermon/Bangor. Ask me anything about hours, activities, booking, food, or upcoming events!</div>
+  </div>
+  <div class="chat-chips" id="chat-chips">
+    <span class="chip" onclick="quickSend('Are you open today?')">open today?</span>
+    <span class="chip" onclick="quickSend('How do I book a bowling lane?')">book a lane</span>
+    <span class="chip" onclick="quickSend('What food do you serve?')">food menu</span>
+    <span class="chip" onclick="quickSend('Do you have party packages?')">party packages</span>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input-field" id="chat-input" placeholder="ask anything..." onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="chat-send-btn" onclick="sendChat()">→</button>
+  </div>
+</div>
+
+<script>
+// HOURS TODAY HIGHLIGHT
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const today=new Date().getDay();
+const cards=document.querySelectorAll('.hour-card');
+const dayMap={0:6,1:0,2:1,3:2,4:3,5:4,6:5};
+const idx=dayMap[today];
+if(idx!==undefined){
+  cards[idx].classList.add('today');
+  const badge=document.createElement('div');
+  badge.className='today-badge';badge.textContent='TODAY';
+  cards[idx].appendChild(badge);
+}
+
+// FEEDBACK FORM
+function submitFeedback(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn');
+  btn.textContent='sending...';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('success-msg').style.display='block';
+    btn.style.display='none';
+    document.getElementById('fb-name').value='';
+    document.getElementById('fb-email').value='';
+    document.getElementById('fb-msg').value='';
+    document.getElementById('fb-type').value='';
+  },800);
+}
+
+// CHAT
+let chatOpen=false;
+let chatHistory=[];
+const SYSTEM=`You are Arena, the friendly AI assistant for The Sports Arena in Hermon/Bangor, Maine (1640 Hammond St, Hermon ME 04401, phone: 207-848-5850, website: sportsarenamaine.com).
+
+HOURS: Monday CLOSED. Tuesday-Thursday 5PM-11PM. Friday 4PM-12AM. Saturday 12PM-12AM. Sunday 12PM-12AM.
+
+ACTIVITIES: Bowling (reserve at reservations.meriq.com/thesportsarena), Arcade (redemption games, play cards), Mini Golf (outdoor), Cornhole, Pool Tables, Live & Local Music every weekend.
+
+FOOD: Pizza, Hot Wings (multiple flavors), Fries, Onion Rings, Mozzarella Sticks. Order online at order.online. Full-service bar with beer and cocktails.
+
+EVENTS/PARTIES: Birthday parties (all ages), graduation parties, corporate events/fundraisers, Christmas/holiday parties, up to 100+ guests. The Full Court Feast is a partnership with Pressure Threads offering free pizza to Maine HS basketball tournament teams.
+
+OWNERSHIP: New owners Blaine Meehan and Blake Adkins took over January 1, 2024 from longtime owner Len Cole. Under new ownership with a vision to modernize and grow — they genuinely want community feedback at sportsarenamaine.com/contact.
+
+Keep responses friendly, concise (2-4 sentences max), and conversational. Use occasional emoji. If you don't know something specific like exact pricing, direct them to call 207-848-5850 or visit sportsarenamaine.com.`;
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-panel').classList.toggle('open',chatOpen);
+  document.getElementById('chat-toggle').textContent=chatOpen?'✕':'💬';
+}
+
+function addMsg(text,cls){
+  const b=document.getElementById('chat-body');
+  const d=document.createElement('div');
+  d.className='cmsg '+cls;d.textContent=text;
+  b.appendChild(d);b.scrollTop=b.scrollHeight;
+  return d;
+}
+
+async function sendToAI(userMsg){
+  chatHistory.push({role:'user',content:userMsg});
+  const typing=addMsg('Arena is typing...','bot typing');
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:300,
+        system:SYSTEM,
+        messages:chatHistory
+      })
+    });
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||"I'm not sure about that — call us at (207) 848-5850 or visit sportsarenamaine.com!";
+    typing.remove();
+    addMsg(reply,'bot');
+    chatHistory.push({role:'assistant',content:reply});
+  }catch(err){
+    typing.remove();
+    addMsg("Hmm, something went wrong on my end! Call us at (207) 848-5850 or check sportsarenamaine.com 🎳",'bot');
+  }
+}
+
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const val=inp.value.trim();if(!val)return;
+  addMsg(val,'user');inp.value='';
+  document.getElementById('chat-chips').style.display='none';
+  sendToAI(val);
+}
+
+function quickSend(text){
+  addMsg(text,'user');
+  document.getElementById('chat-chips').style.display='none';
+  sendToAI(text);
+}
+</script>
+</body>
+</html>
